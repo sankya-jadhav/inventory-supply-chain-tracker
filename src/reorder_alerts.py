@@ -1,16 +1,30 @@
+import sqlite3
 import pandas as pd
 
-# Load inventory data
-inventory = pd.read_csv("D:/project_Folder/inventory_supply_chain_tracker/data/inventory.csv")
+# Connect to SQLite database
+conn = sqlite3.connect(
+    "D:/project_Folder/inventory_supply_chain_tracker/data/inventory.db"
+)
 
-print(" Inventory Reorder Status:\n")
+# Read inventory data from SQLite
+query = """
+SELECT item_name, stock_quantity, reorder_level
+FROM inventory
+"""
+
+inventory = pd.read_sql(query, conn)
+conn.close()
+
+print("Inventory Reorder Status:\n")
 
 for _, row in inventory.iterrows():
-    item_name = row["item_name"]
-    stock = row["stock_quantity"]
-    reorder_level = row["reorder_level"]
-
-    if stock <= reorder_level:
-        print(f"REORDER REQUIRED: {item_name} (Stock: {stock})")
+    if row["stock_quantity"] <= row["reorder_level"]:
+        print(
+            f"REORDER REQUIRED: {row['item_name']} "
+            f"(Stock: {row['stock_quantity']})"
+        )
     else:
-        print(f"Stock OK: {item_name} (Stock: {stock})")
+        print(
+            f"Stock OK: {row['item_name']} "
+            f"(Stock: {row['stock_quantity']})"
+        )
