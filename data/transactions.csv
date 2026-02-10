@@ -1,0 +1,5 @@
+transaction_id,item_id,quantity,date,type
+1,101,-20,2025-02-01,usage
+2,102,-15,2025-02-01,usage
+3,201,10,2025-02-02,production
+4,202,-5,2025-02-03,usage

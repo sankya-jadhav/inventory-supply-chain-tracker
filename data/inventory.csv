@@ -1,0 +1,5 @@
+item_id,item_name,category,stock_quantity,reorder_level
+101,Steel Rod,Raw Material,120,50
+102,Plastic Granules,Raw Material,80,40
+201,Gear Box,Finished Goods,30,20
+202,Motor Assembly,Finished Goods,15,10
