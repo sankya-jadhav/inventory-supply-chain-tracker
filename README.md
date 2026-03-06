@@ -36,7 +36,9 @@ python src/generate_reports.py
 ```
 
 
-
 💼 Business Value
 
 Improves inventory optimization, supply chain visibility, and procurement planning for manufacturing environments.
+
+Portfolio  
+https://sankya-jadhav.github.io/Portfolio/
